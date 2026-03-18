@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linksy — Your Campus, Connected</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="7" cy="12" r="3.5" stroke="white" stroke-width="2.2"/>
+        <circle cx="18" cy="7" r="2.8" stroke="white" stroke-width="2.2"/>
+        <circle cx="18" cy="17" r="2.8" stroke="white" stroke-width="2.2"/>
+        <line x1="10.5" y1="10.5" x2="15.5" y2="8.2" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="10.5" y1="13.5" x2="15.5" y2="15.8" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Linksy
+  </a>
+  <div class="nav-right">
+    <a href="#providers" class="btn btn-outline">Browse services</a>
+    <a href="https://forms.gle/A9yUbyZs5bjW9GNu8" target="_blank" class="btn btn-solid">Register as provider</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="live-dot"></div>
+      Now live · University of Ibadan 
+    </div>
+    <h1>Get any service<br>delivered to your <u>hostel</u></h1>
+    <p>Linksy connects students to trusted campus service providers — barbers, cleaners, tutors and more. Fast, nearby, affordable.</p>
+    <div class="hero-btns">
+      <a href="#providers" class="btn btn-wht btn-lg">🔍 Find a service</a>
+      <a href="https://forms.gle/A9yUbyZs5bjW9GNu8" target="_blank" class="btn btn-owht btn-lg">💰 Register your service</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-n">240+</div>
+        <div class="hstat-l">Providers</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">₦1,200</div>
+        <div class="hstat-l">From</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">~20min</div>
+        <div class="hstat-l">Response</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">4.9★</div>
+        <div class="hstat-l">Rated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH + PROVIDERS -->
+<section id="providers" class="search-section">
+  <div class="search-header">
+    <div class="section-tag">Find a provider</div>
+    <div class="section-title">Who do you need today?</div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by name or service e.g. barber, cleaner..." oninput="filterProviders()">
+    <button onclick="filterProviders()">Search</button>
+  </div>
+
+  <div class="filter-chips">
+    <div class="chip active" onclick="setFilter('all', this)">🔍 All</div>
+    <div class="chip" onclick="setFilter('barber', this)">✂️ Barber</div>
+    <div class="chip" onclick="setFilter('cleaner', this)">🧹 Cleaning</div>
+    <div class="chip" onclick="setFilter('laundry', this)">👕 Laundry</div>
+    <div class="chip" onclick="setFilter('tutor', this)">📚 Tutoring</div>
+    <div class="chip" onclick="setFilter('electrician', this)">⚡ Electrical</div>
+    <div class="chip" onclick="setFilter('plumber', this)">🔧 Plumbing</div>
+    <div class="chip" onclick="setFilter('tech', this)">💻 Tech help</div>
+  </div>
+
+  <div class="results-meta">
+    <div class="results-count">Showing <span id="resultCount">4</span> providers near you</div>
+  </div>
+
+  <div class="providers-grid" id="providersGrid">
+
+    <!-- Card 1 -->
+    <div class="provider-card" data-category="barber" data-name="kwame adeyemi barber fade">
+      <div class="card-top ct1">
+        <div class="avail-tag open">● Available now</div>
+      </div>
+      <div class="provider-av av1">✂️</div>
+      <div class="card-body">
+        <div class="provider-name">Kwame Adeyemi</div>
+        <div class="provider-role">Barber · 200L Engineering</div>
+        <div class="provider-meta">
+          <div class="rating"><span class="star">★</span> 4.9</div>
+          <div class="review-count">(127)</div>
+          <div class="distance">📍 0.3km away</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Fade</span>
+          <span class="tag">Locs</span>
+          <span class="tag">Beard trim</span>
+        </div>
+        <div class="card-footer">
+          <div class="price">₦1,500 <span class="price-unit">/ session</span></div>
+          <a href="https://wa.me/09071547160?text=Hi%20Kwame%2C%20I%20found%20you%20on%20Linksy%20and%20I%20would%20like%20to%20book%20a%20haircut.%20Are%20you%20available%3F" target="_blank" class="wa-btn">
+            <span class="wa-icon">💬</span> Chat
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="provider-card" data-category="cleaner" data-name="temi okonkwo cleaner cleaning room">
+      <div class="card-top ct2">
+        <div class="avail-tag open">● Available now</div>
+      </div>
+      <div class="provider-av av2">🧹</div>
+      <div class="card-body">
+        <div class="provider-name">Temi Okonkwo</div>
+        <div class="provider-role">Room Cleaner · 300L Business</div>
+        <div class="provider-meta">
+          <div class="rating"><span class="star">★</span> 4.8</div>
+          <div class="review-count">(89)</div>
+          <div class="distance">📍 0.5km away</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Deep clean</span>
+          <span class="tag">Hostel rooms</span>
+        </div>
+        <div class="card-footer">
+          <div class="price">₦2,000 <span class="price-unit">/ session</span></div>
+          <a href="https://wa.me/07055400402?text=Hi%20Temi%2C%20I%20found%20you%20on%20Linksy%20and%20I%20would%20like%20to%20book%20a%20room%20clean.%20Are%20you%20available%3F" target="_blank" class="wa-btn">
+            <span class="wa-icon">💬</span> Chat
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="provider-card" data-category="tutor" data-name="aisha bello tutor tutoring maths physics">
+      <div class="card-top ct3">
+        <div class="avail-tag open">● Available now</div>
+      </div>
+      <div class="provider-av av3">📚</div>
+      <div class="card-body">
+        <div class="provider-name">Aisha Bello</div>
+        <div class="provider-role">Tutor · 400L Physics</div>
+        <div class="provider-meta">
+          <div class="rating"><span class="star">★</span> 5.0</div>
+          <div class="review-count">(201)</div>
+          <div class="distance">📍 0.2km away</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Maths</span>
+          <span class="tag">Physics</span>
+          <span class="tag">JAMB prep</span>
+        </div>
+        <div class="card-footer">
+          <div class="price">₦2,500 <span class="price-unit">/ hour</span></div>
+          <a href="https://wa.me/09168923197?text=Hi%20Aisha%2C%20I%20found%20you%20on%20Linksy%20and%20I%20would%20like%20to%20book%20a%20tutoring%20session.%20Are%20you%20available%3F" target="_blank" class="wa-btn">
+            <span class="wa-icon">💬</span> Chat
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="provider-card" data-category="laundry" data-name="seun martins laundry washing ironing">
+      <div class="card-top ct4">
+        <div class="avail-tag busy">● Busy — 1hr wait</div>
+      </div>
+      <div class="provider-av av4">👕</div>
+      <div class="card-body">
+        <div class="provider-name">Seun Martins</div>
+        <div class="provider-role">Laundry · 100L Law</div>
+        <div class="provider-meta">
+          <div class="rating"><span class="star">★</span> 4.7</div>
+          <div class="review-count">(73)</div>
+          <div class="distance">📍 0.7km away</div>
+        </div>
+        <div class="tags">
+          <span class="tag">Wash & fold</span>
+          <span class="tag">Ironing</span>
+        </div>
+        <div class="card-footer">
+          <div class="price">₦1,200 <span class="price-unit">/ load</span></div>
+          <a href="https://wa.me/09022539113?text=Hi%20Seun%2C%20I%20found%20you%20on%20Linksy%20and%20I%20would%20like%20to%20book%20a%20laundry%20service.%20Are%20you%20available%3F" target="_blank" class="wa-btn">
+            <span class="wa-icon">💬</span> Chat
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">🔍</div>
+      <h3>No providers found</h3>
+      <p>Try a different search or filter. More providers joining every day!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-tag">About Linksy</div>
+      <div class="section-title">What is Linksy?</div>
+      <p>Linksy is a campus marketplace that connects students who need everyday services to trusted students and locals who offer them — all within your university community.</p>
+      <p>No more hunting for a barber. No more dirty rooms. No more struggling alone. Just open Linksy, find someone nearby, and they come to you.</p>
+      <div class="about-features">
+        <div class="feature-row">
+          <div class="feat-icon">🏠</div>
+          <div class="feat-text">
+            <h4>They come to your hostel</h4>
+            <p>No need to go anywhere. Every service is delivered to your door.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feat-icon">⭐</div>
+          <div class="feat-text">
+            <h4>Rated & trusted providers</h4>
+            <p>Every provider is reviewed by real students on campus.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feat-icon">💸</div>
+          <div class="feat-text">
+            <h4>Affordable campus pricing</h4>
+            <p>Student-friendly prices. Pay cash directly when the job is done.</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://forms.gle/A9yUbyZs5bjW9GNu8" target="_blank" class="btn btn-solid" style="font-size:15px;padding:13px 26px;">Register your service →</a>
+    </div>
+
+    <div class="about-visual">
+      <div class="visual-inner">
+        <div class="visual-title">How it works</div>
+        <div class="step-row">
+          <div class="step-num-sm">1</div>
+          <div class="step-txt">
+            <h5>Find a provider</h5>
+            <p>Search or filter by service. See ratings, distance and price.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num-sm">2</div>
+          <div class="step-txt">
+            <h5>Chat on WhatsApp</h5>
+            <p>Tap Chat to message them directly and agree a time.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num-sm">3</div>
+          <div class="step-txt">
+            <h5>They come to you</h5>
+            <p>Provider arrives at your hostel. Pay cash when done.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num-sm">4</div>
+          <div class="step-txt">
+            <h5>Leave a review</h5>
+            <p>Rate your experience so others know who to trust.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER CTA -->
+<section class="register-section">
+  <div class="register-card">
+    <div class="register-inner">
+      <div class="register-badge">💰 For service providers</div>
+      <h2>Have a skill?<br>Start earning on campus.</h2>
+      <p>Register your service for free. Linksy sends customers straight to you — no marketing, no stress.</p>
+      <div class="register-perks">
+        <div class="perk"><div class="perk-tick">✓</div> Free to list</div>
+        <div class="perk"><div class="perk-tick">✓</div> Set your own price</div>
+        <div class="perk"><div class="perk-tick">✓</div> You keep 90%</div>
+        <div class="perk"><div class="perk-tick">✓</div> Customers come to you</div>
+      </div>
+      <a href="https://forms.gle/A9yUbyZs5bjW9GNu8" target="_blank" class="btn btn-wht btn-lg">
+        📋 Register as a provider — it's free
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Made for students, by a student &nbsp;·&nbsp; <strong>Linksy</strong> &nbsp;·&nbsp; University of Ibadan &nbsp;·&nbsp; 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
